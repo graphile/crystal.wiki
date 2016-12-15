@@ -17,3 +17,7 @@ If you specifically want to see the flow of generating the `personByAuthorId` fi
 9. https://github.com/calebmer/postgraphql/blob/e933d584ab4566dffe5731ce9bfbd1221b77a4cc/src/postgres/inventory/collection/PgCollectionKey.ts#L94-L182
 
 (Taken from https://github.com/calebmer/postgraphql/issues/220)
+
+
+
+Related, another bit of elucidation: https://github.com/calebmer/postgraphql/issues/265#issuecomment-265736977
