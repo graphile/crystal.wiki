@@ -1,0 +1,3 @@
+PostGraphQL (PostGraphile) v4 is still in alpha, but people have started to experiment with it's plugin system. Here's some plugins that people have made available:
+
+- https://github.com/mattbretl/postgraphile-filter-plugins - adds a `filter:` arg to connections that offers a more powerful alternative to the built in filtering operations
