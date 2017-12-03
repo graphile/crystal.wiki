@@ -1,4 +1,4 @@
-This page documents known issues with PostGraphQL that we have not found a way to solve in core. If you know of a way to solve these things, please get in touch.
+This page documents known issues with PostGraphQL that we have not found a way to solve in core. If you know of a way to solve these things, please get in touch with @benjie
 
 ### Array dimensions - 1D only
 
