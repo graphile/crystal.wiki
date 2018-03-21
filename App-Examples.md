@@ -6,3 +6,5 @@
 - https://github.com/happyhourglass/api
 - https://github.com/olin-build/skillz
 - https://github.com/timini/Bookswapp
+
+- https://github.com/mnrm/postgraphile-example (serverless)
