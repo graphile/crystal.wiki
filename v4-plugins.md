@@ -9,6 +9,7 @@ Actively maintained:
 
 Unsorted:
 
+- https://github.com/stlbucket/event-phile - "capture designated function calls as re-playable events"
 - https://github.com/einarjegorov/graphile-upsert-plugin/blob/master/index.js - adds upsert mutations (WIP)
 - https://github.com/singingwolfboy/graphile-build-postgis - PostGIS support (WIP)
 - https://github.com/deden/postgraphile-plugin-connection-multi-tenant - "Filtering Connections in PostGraphile by Tenants"
