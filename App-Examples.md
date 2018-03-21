@@ -1,4 +1,5 @@
 - https://github.com/chadfurman/rpg-boilerplate
+- https://github.com/barbalex/ae2 (to be deployed @ http://arteigenschaften.ch/ )
 - https://github.com/tjme/angular-io-example-graphql
 - https://github.com/skvale/react-postgraphile
 
