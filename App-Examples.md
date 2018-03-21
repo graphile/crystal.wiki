@@ -5,6 +5,7 @@
 - https://github.com/dorldor/help-on-the-way/tree/master/server
 - https://github.com/tjme/angular-io-example-graphql
 - https://github.com/skvale/react-postgraphile
+- https://github.com/enheit/discipuli
 
 
 - https://github.com/romainquellec/cuistot
