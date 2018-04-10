@@ -2,12 +2,16 @@ Community members can write plugins for PostGraphile; this page lists some of th
 
 See the [CLI](https://www.graphile.org/postgraphile/usage-cli/) or [library](https://www.graphile.org/postgraphile/usage-library/) docs for how to load plugins.
 
-Actively maintained:
+#### Actively maintained:
 
 - https://github.com/mattbretl/postgraphile-plugin-connection-filter - adds a `filter:` arg to connections that offers a more powerful alternative to the built in filtering operations
 - https://github.com/mattbretl/postgraphile-plugin-derived-field -  provides an interface for adding derived fields 
 
-Unsorted:
+Also of interest:
+
+https://github.com/mattbretl/postgraphile-upload-example
+
+#### Unsorted:
 
 - https://github.com/stlbucket/event-phile - "capture designated function calls as re-playable events"
 - https://github.com/einarjegorov/graphile-upsert-plugin/blob/master/index.js - adds upsert mutations (WIP)
