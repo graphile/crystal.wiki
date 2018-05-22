@@ -4,7 +4,7 @@ See the [CLI](https://www.graphile.org/postgraphile/usage-cli/) or [library](htt
 
 #### Actively maintained:
 
-- https://github.com/mattbretl/postgraphile-plugin-connection-filter - adds a `filter:` arg to connections that offers a more powerful alternative to the built in filtering operations
+- https://github.com/graphile-contrib/postgraphile-plugin-connection-filter - adds a `filter:` arg to connections that offers a more powerful alternative to the built in filtering operations
 - https://github.com/mattbretl/postgraphile-plugin-derived-field -  provides an interface for adding derived fields 
 
 Also of interest:
