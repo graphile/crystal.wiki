@@ -13,3 +13,7 @@ It is also possible to use Postgraphile with Heroku Postgres too with a bit more
 3. Attach the `postgraphile` credential to your app, so that there should now be two credentials attached to your app (`default` and `postgraphile`).
 4. Use the `POSTGRAPHILE` environment variable instead of `DATABASE_URL` in your app's code to connect to Postgres with this credential.
 5. Don't forget to use SSL too (e.g. with the env var `PGSSLMODE=require`)!
+
+### Heroku CI with Heroku Postgres
+
+If you'd also like to use Postgraphile with Heroku Postgres on Heroku CI, this is possible too. Heroku provides [in-dyno databases](https://devcenter.heroku.com/articles/heroku-ci-in-dyno-databases) during CI runs, which have no restrictions on using `CREATE ROLE` unlike normal Heroku Postgres databases. It's therefore possible to run a script that creates the required roles at the beginning of each test run, and connect as usual.
