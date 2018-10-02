@@ -7,13 +7,13 @@ https://gitter.im/graphile/postgraphile?at=5aca78ff2b9dfdbc3a6c0c10
 ```js
 // helper function to delegate to a type if a mapped value is provided
 const curryOriginal = (original, mapping) => {
-  return typeId => {
+  return (typeId, typeModifier) => {
     if (mapping[typeId]) {
       let gqlType = mapping[typeId]
       gqlType = gqlType instanceof Function ? gqlType() : gqlType
       return gqlType
     }
-    return original(typeId)
+    return original(typeId, typeModifier)
   }
 }
 
@@ -26,12 +26,12 @@ export const PgTypeReplacerPlugin = mapping => {
   const fn = function PgTypeReplacer(builder) {
     builder.hook('build', build =>
       Object.assign({}, build, {
-        pgGetGqlTypeByTypeId: curryOriginal(
-          build.pgGetGqlTypeByTypeId,
+        pgGetGqlTypeByTypeIdAndModifier: curryOriginal(
+          build.pgGetGqlTypeByTypeIdAndModifier,
           mapping
         ),
-        pgGetGqlInputTypeByTypeId: curryOriginal(
-          build.pgGetGqlInputTypeByTypeId,
+        pgGetGqlInputTypeByTypeIdAndModifier: curryOriginal(
+          build.pgGetGqlInputTypeByTypeIdAndModifier,
           mapping
         )
       })
@@ -98,4 +98,32 @@ const initializeQuery = async ({
     replaceAllPlugins: plugins
   })
   //... use schema with `withPostGraphileContext`
+```
+
+or middleware usage as:
+
+```js
+const express = require("express");
+const { postgraphile } = require("postgraphile");
+const { defaultPlugins: corePlugins } = require('graphile-build');
+const { defaultPlugins: pgPlugins } = require('graphile-build-pg');
+const { GraphQLInt, GraphQLFloat } = require('graphql');
+const { SplicePgTypeReplacer } = require('./graphile/plugins/PgTypeReplacer');
+
+const mapping = {
+  '20': GraphQLInt,
+  '1700': GraphQLFloat
+};
+
+const plugins = SplicePgTypeReplacer([...corePlugins, ...pgPlugins], mapping);
+
+const app = express();
+
+app.use(
+  postgraphile(pgConfig, [schemaName], {
+    replaceAllPlugins: plugins,
+  })
+);
+
+app.listen(5000);
 ```
