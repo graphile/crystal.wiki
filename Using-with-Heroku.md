@@ -17,3 +17,14 @@ It is also possible to use Postgraphile with Heroku Postgres too with a bit more
 ### Heroku CI with Heroku Postgres
 
 If you'd also like to use Postgraphile with Heroku Postgres on Heroku CI, this is possible too. Heroku provides [in-dyno databases](https://devcenter.heroku.com/articles/heroku-ci-in-dyno-databases) during CI runs, which have no restrictions on using `CREATE ROLE` unlike normal Heroku Postgres databases. It's therefore possible to run a script that creates the required roles at the beginning of each test run, and connect as usual.
+
+### Step by Step Instructions
+
+1. Create a project directory `mkdir project_folder_name`
+2. Go into that directory and initialise git: `cd project_folder_name && git init`
+3. Add postgraphile: `yarn add postgraphile`
+4. Commit everything: git add . && git commit -m "Initial commit"
+5. Add the heroku remote `heroku git:remote -a heroku_app_name`
+6. Configure Heroku to use the right url `heroku config:set RDS_URL="postgres://user:pass@rdshost/dbname?ssl=1" -a heroku_app_name`
+7. Create Procfile: `echo 'web: postgraphile -c $RDS_URL --host 0.0.0.0 --port $PORT' >> Procfile`
+8. Deploy: `git push heroku master`
