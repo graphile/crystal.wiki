@@ -18,7 +18,7 @@ It is also possible to use Postgraphile with Heroku Postgres too with a bit more
 
 If you'd also like to use Postgraphile with Heroku Postgres on Heroku CI, this is possible too. Heroku provides [in-dyno databases](https://devcenter.heroku.com/articles/heroku-ci-in-dyno-databases) during CI runs, which have no restrictions on using `CREATE ROLE` unlike normal Heroku Postgres databases. It's therefore possible to run a script that creates the required roles at the beginning of each test run, and connect as usual.
 
-### Step by Step Instructions
+## Step by Step Instructions to deploy on Heroku
 
 1. Create a project directory `mkdir project_folder_name`
 2. Go into that directory and initialise git: `cd project_folder_name && git init`
