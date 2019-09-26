@@ -1,3 +1,9 @@
+**DEPRECATED!** Please see https://graphile.org/postgraphile/deploying-heroku/ instead
+
+
+***
+
+
 It's possible to use Postgraphile on Heroku with either AWS RDS or Heroku Postgres.
 
 ## AWS RDS
